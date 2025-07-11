@@ -1,0 +1,7 @@
+[init]
+	defaultBranch = main
+[user]
+	email = 5555767+bliemli@users.noreply.github.com
+	name = Benjamin Affolter
+[push]
+	autoSetupRemote = true
