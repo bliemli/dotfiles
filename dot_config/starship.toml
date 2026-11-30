@@ -4,6 +4,7 @@ format = """
 [](#836469)\
 $os\
 $hostname\
+${env_var.shpool}\
 [](fg:#836469 bg:#9A767C)\
 $directory\
 [](fg:#9A767C bg:#B3888F)\
@@ -20,12 +21,16 @@ format = "[ $path ]($style)"
 style = "bg:#9A767C"
 truncate_to_repo = false
 
+[env_var.shpool]
+format = "[ $symbol$env_value ]($style)"
+style = "bg:#836469"
+variable = "SHPOOL_SESSION_NAME"
+
 [git_branch]
 format = "[ $symbol$branch(:$remote_branch) ]($style)"
 style = "bg:#B3888F"
 
 [hostname]
-detect_env_vars = ["SHPOOL_SESSION_NAME"]
 format = "[ $hostname ]($style)"
 style = "bg:#836469"
 
