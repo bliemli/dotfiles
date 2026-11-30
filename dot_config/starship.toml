@@ -1,24 +1,41 @@
 # https://htmlcolorcodes.com/colors/shades-of-pink/
 
 format = """
-[](#836469)\
+[](fg:#836469)\
 $os\
 $hostname\
 ${env_var.shpool}\
-[](fg:#836469 bg:#9A767C)\
+[](bg:#9A767C fg:#836469)\
 $directory\
-[](fg:#9A767C bg:#B3888F)\
+[](bg:#B3888F fg:#9A767C)\
 $git_branch\
-[](fg:#B3888F bg:#CB9AA3)\
+[](bg:#CB9AA3 fg:#B3888F)\
 $time\
-[](fg:#CB9AA3 bg:#E5ADB7)\
+[](bg:#E5ADB7 fg:#CB9AA3)\
 $jobs\
 [ ](fg:#E5ADB7)\
 """
 
+[claude_context]
+format = "[ $gauge $percentage ]($style)"
+gauge_width = 10
+style = "bg:#E5ADB7"
+
+[claude_cost]
+format = "[ $symbol(\\$$cost) ]($style)"
+symbol = ""
+
+[[claude_cost.display]]
+style = "bg:#CB9AA3 fg:#FFFFFF"
+
+[claude_model]
+format = "[$symbol$model]($style)"
+symbol = ""
+style = "bg:#9A767C fg:#FFFFFF"
+
 [directory]
 format = "[ $path ]($style)"
-style = "bg:#9A767C"
+style = "bg:#9A767C fg:#FFFFFF"
 truncate_to_repo = false
 
 [env_var.shpool]
@@ -46,6 +63,16 @@ style = "bg:#836469"
 Fedora = " "
 Redhat = " "
 RedHatEnterprise = " "
+
+[profiles]
+claude-code = """
+[](fg:#9A767C)\
+$directory\
+$claude_model\
+[](bg:#CB9AA3 fg:#9A767C)\
+$claude_cost\
+[ ](fg:#CB9AA3)\
+"""
 
 [time]
 disabled = false
