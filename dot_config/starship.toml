@@ -38,7 +38,9 @@ format = "[ $symbol$branch(:$remote_branch) ]($style)"
 style = "bg:#B3888F"
 
 [hostname]
+detect_env_vars = ["CASE", "SSH_CONNECTION"]
 format = "[ $hostname ]($style)"
+ssh_only = false
 style = "bg:#6C5357"
 
 [jobs]
