@@ -5,6 +5,7 @@ format = """
 $os\
 $hostname\
 [](bg:#836469 fg:#6C5357)\
+$container\
 ${env_var.shpool}\
 [](bg:#9A767C fg:#836469)\
 $directory\
@@ -16,6 +17,11 @@ $time\
 $jobs\
 [ ](fg:#E5ADB7)\
 """
+
+[container]
+format = "[ $symbol$name ]($style)"
+style = "bg:#836469"
+symbol = ""
 
 [directory]
 format = "[ $path ]($style)"
